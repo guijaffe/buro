@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бюро стрижек — мужская парикмахерская</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="chair.js"></script></head>
+<body id="top"><header><a href="#top" class="brand" aria-label="Бюро стрижек"><svg viewBox="0 0 64 54"><path d="M4 3H56V12H15V42H41Q49 42 49 35T41 28H20V19H42C66 19 66 51 42 51H4Z"/><path d="M20 31H41Q46 35 41 39H20Z"/></svg></a>
+<nav><a href="#services">Услуги и цены</a><a href="#about">О бюро</a><a href="#contacts">Открытие</a></nav>
+<a class="dark" href="#contacts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>Всеволожск</a><button class="menu" aria-label="Меню" aria-expanded="false"><i></i><i></i></button></header>
+<main><section class="hero">
+<div class="copy"><div class="label">Мужская парикмахерская</div>
+<h1>Бюро<span class="star" aria-hidden="true"></span><br>стрижек</h1>
+<p>Мужские стрижки и уход за бородой.<br>Открываемся во Всеволожске.</p>
+<a class="cta" href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5.5" cy="6" r="3.25"/><circle cx="5.5" cy="18" r="3.25"/><path d="m8 8 13 12M8 16 21 4"/></svg>Посмотреть услуги</a></div>
+<div class="visual"><div class="model"><canvas tabindex="0" aria-label="3D-кресло. Поворачивайте мышью или клавишами влево и вправо"></canvas></div>
+<div class="controls"><div class="rotate"><svg width="37" height="24" viewBox="0 0 42 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 17C-6 15 1 4 21 4S48 15 25 17m5-5-6 5 6 4"/></svg>Крутите кресло</div>
+<div class="colors"><button aria-label="Терракотовая обивка" aria-pressed="true" style="--c:#ba4c29" data-color="#b34520"></button><button aria-label="Оливковая обивка" aria-pressed="false" style="--c:#626b4b" data-color="#515d37"></button><button aria-label="Чёрная обивка" aria-pressed="false" style="--c:#282722" data-color="#272622"></button></div></div></div>
+</section>
+<section class="block" id="services"><div><h2>Услуги и цены</h2><p>Предварительный прайс</p></div><div id="list"></div></section>
+<section class="block" id="about"><h2>О бюро</h2><div><p>Тёплое дерево, мягкие кресла и немного шестидесятых. Так мы задумали «Бюро стрижек» во Всеволожске.</p><p>Можно прийти с фотографией или просто рассказать, что мешает в нынешней стрижке. Вместе подберём длину и форму, с которыми будет удобно каждый день.</p></div></section>
+<section class="block" id="contacts"><h2>Открытие</h2><div><p>Готовим к открытию первый зал во Всеволожске. Как только определимся с датой, здесь появятся адрес и онлайн-запись.</p></div></section></main>
+<footer>© Бюро стрижек <a href="#top">Наверх</a></footer>
+
+<script>
+const items=[['Мужская стрижка',1500,'Подбираем форму, стрижём ножницами и машинкой, укладываем.'],['Стрижка машинкой',900,'Коротко по всей голове, с одной или несколькими насадками.'],['Оформление бороды',800,'Убираем лишнюю длину, выравниваем контур и подстригаем усы.'],['Стрижка и борода',2100,'Мужская стрижка и оформление бороды за один визит.']]
+const $=s=>document.querySelector(s)
+items.forEach(([title,price,description],i)=>{
+ $('#list').insertAdjacentHTML('beforeend','<details><summary>'+title+'<span>'+price+' ₽</span></summary><p>'+description+'</p></details>')
+})
+const menu=$('.menu');menu.onclick=()=>menu.setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+$('nav').onclick=()=>{$('nav').classList.remove('open');menu.setAttribute('aria-expanded',false)}
+</script></body></html>
