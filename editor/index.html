@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Редактор · Бюро стрижек</title>
+    <link rel="stylesheet" href="/editor/style.css" />
+    <script type="module" src="/editor/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>Бюро <i>стрижек</i></strong
+      ><a href="/" target="_blank">Открыть сайт</a
+      ><span id="status" role="status">Локальная версия</span
+      ><button id="save" disabled>Сохранить</button>
+    </header>
+    <main>
+      <aside>
+        <nav id="tabs"></nav>
+        <div id="fields"></div>
+        <footer>
+          <button id="reset" disabled>Отменить правки</button
+          ><button id="history">История</button>
+        </footer>
+      </aside>
+      <section>
+        <div class="bar">
+          Предпросмотр
+          <button id="desktop" aria-pressed="true">Компьютер</button
+          ><button id="mobile" aria-pressed="false">Телефон</button>
+        </div>
+        <div class="stage"><iframe title="Предпросмотр сайта"></iframe></div>
+      </section>
+    </main>
+    <dialog>
+      <form method="dialog"><button>Закрыть</button></form>
+      <h2>История</h2>
+      <p>
+        Выбери версию для просмотра. Чтобы вернуть её на сайт, нажми
+        «Сохранить».
+      </p>
+      <div id="versions"></div>
+    </dialog>
+  </body>
+</html>

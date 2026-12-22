@@ -1,0 +1,40 @@
+<div class="album" data-album role="region" aria-label="Каталог стрижек">
+  <script type="application/json" data-album-data>{{albumData}}</script>
+  <div class="album__stack">
+    <div class="album__sheet album__sheet--far" data-sheet></div>
+    <div class="album__sheet album__sheet--near" data-sheet></div>
+    <button class="album__card" data-card id="card" aria-label="Перевернуть фотографию" aria-pressed="false">
+      <span class="album__face album__face--front" data-front>
+        <img class="album__photo" data-photo src="{{cards.0.image}}" alt="{{cards.0.alt}}" />
+        <span class="album__caption" aria-live="polite">
+          <span class="album__description">
+            <i class="album__name" data-name>{{cards.0.title}}</i>
+            <span class="album__summary" data-summary></span>
+          </span>
+          <small class="album__counter" data-count></small>
+        </span>
+      </span>
+      <span class="album__face album__face--back" data-back aria-hidden="true">
+        <small class="album__label">{{catalog.caption}}</small>
+        <span class="album__request" data-request></span>
+        <span class="album__tip" data-tip></span>
+        <i class="album__signature">{{brand}}</i>
+      </span>
+    </button>
+  </div>
+  <div class="album__controls">
+    <button class="album__arrow" data-prev aria-label="Предыдущая стрижка">‹</button>
+    <button class="album__flip" data-flip>{{catalog.front}}</button>
+    <button class="album__arrow" data-next aria-label="Следующая стрижка">›</button>
+  </div>
+  <dialog class="album__dialog" id="haircuts" aria-labelledby="haircuts-title" data-picker>
+    <div class="album__heading">
+      <h2 class="album__title" id="haircuts-title">Выберите стрижку</h2>
+      <form method="dialog">
+        <button class="album__close" aria-label="Закрыть каталог" autofocus>×</button>
+      </form>
+    </div>
+    <div class="album__grid" data-grid></div>
+    <p class="album__note">Портреты созданы с помощью ИИ и показывают форму стрижки.</p>
+  </dialog>
+</div>

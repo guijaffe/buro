@@ -1,0 +1,22 @@
+<section class="section section--lined contacts" id="opening">
+  <h2 class="section__title">{{home.city}}</h2>
+  <div>
+    {{#if opening.text}}
+    <p class="section__text contacts__line">{{opening.text}}</p>
+    {{/if}}
+    {{#if opening.address}}
+    <p class="section__text contacts__line">{{opening.address}}</p>
+    {{/if}}
+    {{#if opening.hours}}
+    <p class="section__text contacts__line">{{opening.hours}}</p>
+    {{/if}}
+    {{#if opening.phone}}
+    <p class="section__text contacts__line">
+      <a class="contacts__phone" href="tel:{{phoneNumber}}">{{opening.phone}}</a>
+    </p>
+    {{/if}}
+    {{#if opening.booking}}
+    <a class="button button--compact-mobile" href="{{opening.booking}}">{{opening.button}}</a>
+    {{/if}}
+  </div>
+</section>

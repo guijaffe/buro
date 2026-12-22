@@ -1,0 +1,34 @@
+<header class="header">
+  <a href="#top" class="header__brand" aria-label="{{brand}}">
+    <svg class="header__icon" viewBox="0 0 90 55" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="4">
+        <ellipse
+          transform="rotate(-16 16 15)"
+          cx="16"
+          cy="15"
+          rx="12"
+          ry="8.5"
+        />
+        <ellipse
+          transform="rotate(16 16 40)"
+          cx="16"
+          cy="40"
+          rx="12"
+          ry="8.5"
+        />
+      </g>
+      <path
+        fill="currentColor"
+        d="M24 15Q32 17 42 23L87 41Q79 43 63 38L24 21ZM24 40Q32 38 42 32L87 14Q79 12 63 17L24 34Z"
+      />
+      <circle cx="42" cy="27.5" r="5" fill="currentColor" />
+      <circle cx="42" cy="27.5" r="1.7" fill="var(--paper)" />
+    </svg>
+    <span class="header__category">{{home.category}}</span>
+  </a>
+  <nav class="header__nav" aria-label="Основная навигация">
+    <a href="#services">{{prices.title}} {{prices.accent}}</a>
+    <a href="#about">{{about.title}} {{about.accent}}</a>
+  </nav>
+  <a class="header__city" href="#opening">{{home.city}}</a>
+</header>

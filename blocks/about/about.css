@@ -1,0 +1,28 @@
+.about {
+  background: var(--surface-dark);
+  color: var(--paper);
+  align-items: center;
+  gap: 7vw;
+}
+
+.about__photo {
+  width: 100%;
+  filter: grayscale(1) sepia(0.3);
+  aspect-ratio: 1.25;
+  object-fit: cover;
+}
+
+.about__link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.about__link:hover {
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .about__photo {
+    margin-bottom: 28px;
+  }
+}

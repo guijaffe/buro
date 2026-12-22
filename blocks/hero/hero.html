@@ -1,0 +1,15 @@
+<section class="section hero">
+  <div class="hero__intro">
+    <h1 class="hero__title">
+      {{home.first}}<br /><em class="hero__accent">{{home.second}}</em>
+    </h1>
+    <p class="section__text hero__description">{{home.intro}}</p>
+    <div class="hero__actions">
+      <a class="button button--compact-mobile" href="#services">{{home.button}}</a>
+      <button class="hero__browse" data-browse aria-haspopup="dialog" aria-controls="haircuts">
+        Выбрать стрижку
+      </button>
+    </div>
+  </div>
+  {{> album}}
+</section>

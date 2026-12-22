@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{home.pageTitle}}</title>
+    <style>
+      :root {
+        --paper: {{colors.paper}};
+        --ink: {{colors.ink}};
+        --accent: {{colors.red}};
+        --surface-dark: {{colors.green}};
+      }
+    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="album.js"></script>
+  </head>
+  <body class="page" id="top">
+    {{> header}}
+    <main>
+      {{> hero}}
+      {{> services}}
+      {{> about}}
+      {{> contacts}}
+    </main>
+    {{> footer}}
+  </body>
+</html>

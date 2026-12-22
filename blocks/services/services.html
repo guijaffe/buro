@@ -1,0 +1,16 @@
+<section class="section section--lined services" id="services">
+  <div>
+    <h2 class="section__title">{{prices.title}} <em>{{prices.accent}}</em></h2>
+    <p class="section__text">{{prices.note}}</p>
+  </div>
+  <div class="services__list">
+    {{#each services}}
+    <details class="services__item" data-service>
+      <summary class="services__summary">
+        {{name}} <span class="services__price">{{price}}</span>
+      </summary>
+      <p class="section__text services__description">{{description}}</p>
+    </details>
+    {{/each}}
+  </div>
+</section>

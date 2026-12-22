@@ -1,0 +1,13 @@
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--gutter);
+  height: 94px;
+  border-top: 1px solid #39281977;
+}
+
+.footer__brand {
+  font: italic 24px var(--font-display);
+  letter-spacing: -0.06em;
+}
