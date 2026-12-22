@@ -1,11 +1,61 @@
 <div class="album" data-album role="region" aria-label="Каталог стрижек">
-  <script type="application/json" data-album-data>{{albumData}}</script>
+  <script type="application/json" data-album-data>
+    {{albumData}}
+  </script>
   <div class="album__stack">
-    <div class="album__sheet album__sheet--far" data-sheet></div>
-    <div class="album__sheet album__sheet--near" data-sheet></div>
-    <button class="album__card" data-card id="card" aria-label="Перевернуть фотографию" aria-pressed="false">
+    <div class="album__sheet album__sheet--near"></div>
+    <div class="album__seal" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <polygon
+          fill="var(--accent)"
+          points="100.0,50.0 90.9,57.2 97.0,67.1 85.9,70.8 88.3,82.1 76.7,81.8 75.0,93.3 64.2,89.0 58.7,99.2 50.0,91.5 41.3,99.2 35.8,89.0 25.0,93.3 23.3,81.8 11.7,82.1 14.1,70.8 3.0,67.1 9.1,57.2 0.0,50.0 9.1,42.8 3.0,32.9 14.1,29.2 11.7,17.9 23.3,18.2 25.0,6.7 35.8,11.0 41.3,0.8 50.0,8.5 58.7,0.8 64.2,11.0 75.0,6.7 76.7,18.2 88.3,17.9 85.9,29.3 97.0,32.9 90.9,42.8"
+        />
+      </svg>
+      <svg class="album__scissors" viewBox="0 0 90 55" aria-hidden="true">
+        <g class="album__blade album__blade--upper" fill="currentColor">
+          <ellipse
+            cx="16"
+            cy="10.5"
+            rx="11.5"
+            ry="7.5"
+            transform="rotate(22 16 10.5)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+          />
+          <path d="M25 12Q33 16 43 24L87 38.5Q80 41 64 36L40 30Q33 24 22 18Z" />
+        </g>
+        <g class="album__blade album__blade--lower" fill="currentColor">
+          <ellipse
+            cx="16"
+            cy="44.5"
+            rx="11.5"
+            ry="7.5"
+            transform="rotate(-22 16 44.5)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+          />
+          <path d="M25 43Q33 39 43 31L87 16.5Q80 14 64 19L40 25Q33 31 22 37Z" />
+        </g>
+        <circle cx="42" cy="27.5" r="5" fill="currentColor" />
+        <circle cx="42" cy="27.5" r="1.7" fill="var(--accent)" />
+      </svg>
+    </div>
+    <button
+      class="album__card"
+      data-card
+      id="card"
+      aria-label="Перевернуть фотографию"
+      aria-pressed="false"
+    >
       <span class="album__face album__face--front" data-front>
-        <img class="album__photo" data-photo src="{{cards.0.image}}" alt="{{cards.0.alt}}" />
+        <img
+          class="album__photo"
+          data-photo
+          src="{{cards.0.image}}"
+          alt="{{cards.0.alt}}"
+        />
         <span class="album__caption" aria-live="polite">
           <span class="album__description">
             <i class="album__name" data-name>{{cards.0.title}}</i>
@@ -23,18 +73,47 @@
     </button>
   </div>
   <div class="album__controls">
-    <button class="album__arrow" data-prev aria-label="Предыдущая стрижка">‹</button>
-    <button class="album__flip" data-flip>{{catalog.front}}</button>
-    <button class="album__arrow" data-next aria-label="Следующая стрижка">›</button>
+    <button class="album__arrow" data-prev aria-label="Предыдущая стрижка">
+      {{> arrow}}
+    </button>
+    <div
+      class="album__strip"
+      data-strip
+      role="group"
+      aria-label="Миниатюры стрижек"
+    ></div>
+    <button class="album__arrow" data-next aria-label="Следующая стрижка">
+      {{> arrow}}
+    </button>
   </div>
-  <dialog class="album__dialog" id="haircuts" aria-labelledby="haircuts-title" data-picker>
+  <div class="album__links">
+    <button
+      class="album__browse"
+      data-browse
+      aria-controls="haircuts"
+      aria-haspopup="dialog"
+    >
+      <span aria-hidden="true"></span>Все стрижки
+    </button>
+    <button class="album__flip" data-flip>{{catalog.front}}</button>
+  </div>
+  <dialog
+    class="album__dialog"
+    id="haircuts"
+    aria-labelledby="haircuts-title"
+    data-picker
+  >
     <div class="album__heading">
       <h2 class="album__title" id="haircuts-title">Выберите стрижку</h2>
       <form method="dialog">
-        <button class="album__close" aria-label="Закрыть каталог" autofocus>×</button>
+        <button class="album__close" aria-label="Закрыть каталог" autofocus>
+          ×
+        </button>
       </form>
     </div>
     <div class="album__grid" data-grid></div>
-    <p class="album__note">Портреты созданы с помощью ИИ и показывают форму стрижки.</p>
+    <p class="album__note">
+      Портреты созданы с помощью ИИ и показывают форму стрижки.
+    </p>
   </dialog>
 </div>

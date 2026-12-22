@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Редактор · Бюро стрижек</title>
     <link rel="stylesheet" href="/editor/style.css" />
     <script type="module" src="/editor/app.js"></script>
@@ -10,7 +13,7 @@
   <body>
     <header>
       <strong>Бюро <i>стрижек</i></strong
-      ><a href="/" target="_blank">Открыть сайт</a
+      ><a href="/schedule">Журнал</a><a href="/" target="_blank">Открыть сайт</a
       ><span id="status" role="status">Локальная версия</span
       ><button id="save" disabled>Сохранить</button>
     </header>
@@ -40,6 +43,38 @@
         «Сохранить».
       </p>
       <div id="versions"></div>
+    </dialog>
+    <dialog id="new-service">
+      <form id="create-service">
+        <h2>Новая услуга</h2>
+        <label
+          >Название услуги<input required maxlength="90" name="title" autofocus
+        /></label>
+        <div class="row">
+          <label
+            >Цена, ₽<input
+              required
+              type="number"
+              min="0"
+              max="999999"
+              name="cost"
+          /></label>
+          <label
+            >Минуты<input
+              type="number"
+              min="15"
+              max="720"
+              step="15"
+              required
+              name="minutes"
+              value="60"
+          /></label>
+        </div>
+        <label>Описание <textarea name="details" rows="3"></textarea></label>
+        <p role="alert"></p>
+        <button type="button" id="dismiss-service">Отмена</button>
+        <button class="primary" type="submit">Добавить и сохранить</button>
+      </form>
     </dialog>
   </body>
 </html>

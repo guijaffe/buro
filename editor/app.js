@@ -5,7 +5,7 @@ const names = {
   home: "Главная",
   cards: "Стрижки",
   services: "Услуги",
-  about: "О бюро",
+  about: "О нас",
   opening: "Контакты",
   colors: "Цвета",
 };
@@ -35,6 +35,7 @@ const groups = {
   services: {
     name: "Название услуги",
     price: "Цена с валютой",
+    duration: "Длительность в минутах (шаг 15)",
     description: "Что входит",
   },
   prices: {
@@ -53,11 +54,11 @@ const groups = {
     after: "Текст после ссылки",
   },
   opening: {
-    text: "Текст о работе бюро",
+    text: "Текст о работе",
     address: "Адрес",
     hours: "Часы работы",
     phone: "Телефон",
-    booking: "Ссылка для записи (https://…)",
+    booking: "Внешняя запись (пусто — свой календарь)",
     button: "Кнопка записи",
     top: "Ссылка внизу страницы",
   },
@@ -65,7 +66,7 @@ const groups = {
     paper: "Фон",
     ink: "Текст",
     red: "Акцент",
-    green: "Фон раздела «О бюро»",
+    green: "Фон обложки и раздела «О нас»",
   },
 };
 const multi = [
@@ -81,7 +82,7 @@ const multi = [
   "after",
 ];
 const indices = { cards: 0, services: 0 };
-let tab = "home",
+let tab = location.hash === "#services" ? "services" : "home",
   state,
   draft,
   mobile = innerWidth < 850,
@@ -150,12 +151,12 @@ function preview() {
     }
   }, 140);
 }
-function update() {
+function update(redraw = true) {
   const changed = dirty();
   $("reset").disabled = !changed || busy;
   $("save").disabled = !changed || busy;
   status(changed ? "Есть несохранённые правки" : "Сохранено на этом Mac");
-  preview();
+  if (redraw) preview();
 }
 function node(tag, parent, text) {
   const element = document.createElement(tag);
@@ -177,7 +178,8 @@ function photo(parent, item) {
   const row = node("div", parent);
   row.className = "row";
   const img = node("img", row);
-  img.src = "/" + item.image;
+  if (item.image) img.src = "/" + item.image;
+  else img.hidden = true;
   img.alt = "";
   const label = node("label", row, "Загрузить фото до 12 МБ");
   label.className = "upload";
@@ -203,11 +205,15 @@ function photo(parent, item) {
   list.setAttribute("aria-label", "Фото из проекта");
   choose(
     list,
-    state.photos.map((n) => [n, n]),
+    [
+      ...(item === draft.about ? [["", "Иллюстрация с тремя креслами"]] : []),
+      ...state.photos.map((n) => [n, n]),
+    ],
     item.image,
     (n) => {
       item.image = n;
-      img.src = "/" + n;
+      img.hidden = !n;
+      if (n) img.src = "/" + n;
       back = false;
       update();
     },
@@ -236,7 +242,19 @@ function fields(group, item) {
           index + 1 + ". " + (input.value || "Без названия");
       }
       back = ["request", "tip", "caption", "back"].includes(key);
-      update();
+      if (group === "services") {
+        const row =
+          frame.contentDocument?.querySelectorAll("[data-service]")[
+            indices.services
+          ];
+        if (row) {
+          row.querySelector("summary").firstChild.textContent = item.name + " ";
+          row.querySelector(".services__price").textContent = item.price;
+          row.querySelector(".services__description").textContent =
+            item.description + " · " + item.duration + " мин";
+        }
+        update(false);
+      } else update();
     };
   }
 }
@@ -275,23 +293,31 @@ function collection(parent) {
   fields(tab, item);
   const actions = node("div", parent);
   actions.className = "row";
-  button(actions, cards ? "Добавить стрижку" : "Добавить услугу", () => {
-    indices[tab] = list.length;
-    list.push(
-      cards
-        ? {
-            image: item.image,
-            title: "Новая стрижка",
-            summary: "",
-            alt: "",
-            request: "",
-            tip: "",
-          }
-        : { name: "Новая услуга", price: "", description: "" },
-    );
-    back = false;
-    draw();
-  }).className = "primary";
+  if (cards)
+    button(actions, "Добавить стрижку", () => {
+      indices.cards = list.length;
+      list.push({
+        image: item.image,
+        title: "Новая стрижка",
+        summary: "",
+        alt: "",
+        request: "",
+        tip: "",
+      });
+      back = false;
+      draw();
+    }).className = "primary";
+  else {
+    const add = button(parent, "+ Добавить услугу", () => {
+      $("create-service").reset();
+      $("new-service").querySelector("[role=alert]").textContent = "";
+      $("new-service").showModal();
+    });
+    add.className = "primary";
+    parent.insertBefore(add, row);
+    button(actions, "Сохранить изменения", () => $("save").click()).className =
+      "primary";
+  }
   const del = button(actions, "Удалить", () => {
     if (!confirm("Убрать «" + (item.name || item.title) + "» из списка?"))
       return;
@@ -324,6 +350,7 @@ function draw() {
 }
 function load(data) {
   draft = structuredClone(data);
+  for (const s of draft.services) s.duration ??= "60";
   for (const card of draft.cards) card.summary ??= "";
   indices.services = indices.cards = 0;
   back = false;
@@ -381,3 +408,49 @@ try {
 } catch (e) {
   report(e);
 }
+
+$("dismiss-service").onclick = () => $("new-service").close();
+$("create-service").onsubmit = async (e) => {
+  e.preventDefault();
+  if (busy) return;
+  const form = e.target;
+  const values = Object.fromEntries(new FormData(form));
+  const item = {
+    name: values.title.trim(),
+    price:
+      Number(values.cost).toLocaleString("ru-RU").replaceAll("\u00a0", " ") +
+      " ₽",
+    duration: values.minutes,
+    description: values.details.trim(),
+  };
+  const warning = form.querySelector("[role=alert]");
+  if (
+    !item.name ||
+    draft.services.some(
+      (s) => s.name.trim().toLowerCase() === item.name.toLowerCase(),
+    )
+  ) {
+    warning.textContent = "Укажи уникальное название услуги.";
+    return;
+  }
+  busy = true;
+  form.querySelector("[type=submit]").disabled = true;
+  try {
+    const data = structuredClone(state.data);
+    data.services.push(item);
+    state = await api("save", { data, version: state.version });
+    draft.services.push(item);
+    indices.services = draft.services.length - 1;
+    $("new-service").close();
+    draw();
+    status(
+      "Услуга добавлена" + (dirty() ? ". Остались несохранённые правки" : ""),
+    );
+  } catch (err) {
+    warning.textContent = err.message;
+  } finally {
+    busy = false;
+    form.querySelector("[type=submit]").disabled = false;
+    update(false);
+  }
+};

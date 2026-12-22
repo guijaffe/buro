@@ -1,56 +1,208 @@
 .header,
 .header__brand,
-.header__nav {
+.header__nav,
+.header__city {
   display: flex;
   align-items: center;
-  justify-content: space-between;
 }
-
 .header {
-  margin: 0 var(--gutter);
+  position: relative;
+  z-index: 4;
+  justify-content: space-between;
+  background: var(--surface-dark);
+  color: var(--paper);
   height: var(--header-height);
-  border-bottom: 1px solid #39281977;
-  font-weight: 600;
+  padding-inline: var(--gutter);
+  font-size: clamp(15px, 1.15vw, 19px);
 }
-
-.header__category {
-  white-space: pre-line;
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--gutter) 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.38;
 }
-
 .header__brand {
-  font-size: 15px;
   line-height: 1.04;
   gap: 14px;
   letter-spacing: -0.03em;
+  font-weight: 600;
 }
-
+.header__category {
+  white-space: pre-line;
+}
 .header__icon {
   width: 63px;
   color: var(--accent);
-  transform: rotate(-25deg);
+  transform: rotate(-12deg);
 }
-
 .header__nav {
   gap: 3vw;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
-
 .header__city {
-  font: italic 20px var(--font-display);
-  letter-spacing: -0.05em;
+  gap: 9px;
 }
-
+.header__city svg {
+  color: var(--accent);
+}
+.header__menu {
+  display: none;
+}
 @media (max-width: 800px) {
   .header__brand {
     font-size: 13px;
-    gap: 8px;
+    gap: 9px;
   }
   .header__icon {
     width: 44px;
   }
+  .header__city {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .header__menu {
+    display: block;
+    padding: 10px 0;
+  }
   .header__nav {
     display: none;
+    top: 100%;
+    width: 100%;
+    background: var(--surface-dark);
+    padding: 16px var(--gutter) 32px;
+    align-items: start;
+    gap: 0;
+    box-shadow: 0 12px 20px #0002;
   }
-  .header__city {
-    font-size: 17px;
+  .header__nav--open {
+    display: flex;
+    flex-direction: column;
+  }
+  .header__nav > * {
+    font-size: 22px;
+    padding: 12px 0;
+  }
+}
+
+.header__cities {
+  position: relative;
+}
+.header__city {
+  cursor: pointer;
+  min-height: 44px;
+  list-style: none;
+}
+.header__city::-webkit-details-marker {
+  display: none;
+}
+.header__city .header__chevron {
+  color: currentColor;
+}
+.header__cities[open] .header__chevron {
+  transform: rotate(180deg);
+}
+.header__places {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 6px);
+  right: 0;
+  width: min(320px, 88vw);
+  background: var(--paper);
+  color: var(--surface-dark);
+  padding: 4px 20px 0;
+  box-shadow: 0 12px 25px #17170e26;
+  border-bottom: 4px solid var(--accent);
+  transform-origin: top;
+}
+.header__place {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 16px 0;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  border-bottom: 1px solid #303d2e40;
+}
+.header__place small {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.header__place[href] {
+  font-weight: 600;
+}
+.header__place[href]:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.header__soon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  margin: 16px 0;
+}
+.header__soon::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  clip-path: polygon(
+    50% 0,
+    60% 35%,
+    86% 14%,
+    65% 40%,
+    100% 50%,
+    65% 60%,
+    86% 86%,
+    60% 65%,
+    50% 100%,
+    40% 65%,
+    14% 86%,
+    35% 60%,
+    0 50%,
+    35% 40%,
+    14% 14%,
+    40% 35%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header__chevron {
+    transition: transform 0.24s ease;
+  }
+  .header__cities[open] .header__places {
+    animation: cities-open 0.32s cubic-bezier(0.2, 0.8, 0.24, 1);
+  }
+  @keyframes cities-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(0);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .header__cities {
+    position: static;
+  }
+  .header__places {
+    top: 100%;
+    right: var(--gutter);
+  }
+}
+@media (max-width: 455px) {
+  .header__category {
+    display: none;
   }
 }

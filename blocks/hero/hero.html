@@ -1,14 +1,18 @@
 <section class="section hero">
   <div class="hero__intro">
-    <h1 class="hero__title">
-      {{home.first}}<br /><em class="hero__accent">{{home.second}}</em>
+    <h1 class="hero__title" aria-label="{{brand}}">
+      {{#if useMark}}{{> wordmark}}{{/if}} {{#if textMark}}{{home.first}}<br /><span
+        >{{home.second}}</span
+      >{{/if}}
     </h1>
     <p class="section__text hero__description">{{home.intro}}</p>
     <div class="hero__actions">
-      <a class="button button--compact-mobile" href="#services">{{home.button}}</a>
-      <button class="hero__browse" data-browse aria-haspopup="dialog" aria-controls="haircuts">
-        Выбрать стрижку
-      </button>
+      <a class="button" href="{{bookingUrl}}"
+        >{{home.button}} {{> arrow}}</a
+      >
+      <a class="hero__price" href="#services"
+        >{{services.0.name}}<strong>{{services.0.price}}</strong></a
+      >
     </div>
   </div>
   {{> album}}

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Бюро стрижек • Интерьер во Всеволожске</title>
+  <style>
+    @font-face {
+      font-family: Golos;
+      src: url(f0.ttf);
+    }
+    @font-face {
+      font-family: Golos;
+      src: url(f2.ttf);
+      font-weight: 600;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6ebcf;
+      color: #303d2e;
+      font:
+        clamp(16px, 1.3vw, 21px)/1.5 Golos,
+        Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 1700px;
+      margin: auto;
+    }
+    header,
+    section,
+    footer {
+      padding: 4.5vw 6vw;
+    }
+    header,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1em;
+    }
+    header img {
+      width: clamp(134px, 19vw, 285px);
+    }
+    header {
+      padding-block: 3vw;
+    }
+    header div {
+      text-align: right;
+    }
+    small,
+    header,
+    footer,
+    .line {
+      font-size: clamp(12px, 1vw, 16px);
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    img,
+    video,
+    svg {
+      display: block;
+      width: 100%;
+    }
+    video {
+      background: #27281d;
+      aspect-ratio: 16/9;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font-size: clamp(36px, 5.1vw, 84px);
+      line-height: 1.04;
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      max-width: 17ch;
+      text-wrap: balance;
+    }
+    h3 {
+      font-size: 1.13em;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 0.38em;
+    }
+    p {
+      max-width: 53ch;
+    }
+    p + p {
+      margin-top: 1em;
+    }
+    .line {
+      padding-bottom: 1em;
+      border-bottom: 1px solid;
+      margin-bottom: 2.6em;
+    }
+    .line b {
+      font-size: 1.25em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+    .dark {
+      background: #303d2e;
+      color: #f6ebcf;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      margin: 3em 0;
+      gap: 1vw;
+    }
+    .tiles i {
+      display: block;
+      height: clamp(72px, 11vw, 154px);
+      background: var(--c);
+      border-radius: 100vw 100vw 0 0;
+      margin-bottom: 0.7em;
+    }
+    .tiles span {
+      display: block;
+      font-size: 0.8em;
+    }
+    .rows div {
+      border-top: 1px solid;
+      padding-block: 1em;
+    }
+    .rows div:first-child {
+      padding-top: 0;
+      border: 0;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 0.2em;
+    }
+    section img,
+    .space {
+      margin-top: 2em;
+    }
+    .links {
+      display: flex;
+      gap: 1.4em;
+      flex-wrap: wrap;
+      margin-top: 1em;
+    }
+    .plan {
+      background: #eee0bc;
+      padding: 1.5vw;
+    }
+    .plan text {
+      font:
+        17px Golos,
+        Arial;
+      fill: #303d2e;
+      text-anchor: middle;
+    }
+    .plan .inv {
+      fill: #fff6e2;
+    }
+    .note {
+      font-size: 0.84em;
+      margin-top: 1.6em;
+    }
+    .brand {
+      background: #b44925;
+      color: #fff4d7;
+    }
+    footer {
+      border-top: 1px solid;
+    }
+    @media (max-width: 750px) {
+      section,
+      header,
+      footer {
+        padding: 30px 6vw;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+      .tiles {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px 10px;
+      }
+      .tiles div {
+        font-size: 14px;
+      }
+      .line {
+        margin-bottom: 1.6em;
+      }
+      header,
+      footer {
+        font-size: 10px;
+      }
+      .plan {
+        padding: 6px;
+      }
+      header img {
+        width: 112px;
+      }
+    }
+    @media print {
+      body {
+        font-size: 11pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      section {
+        break-inside: avoid;
+        padding: 8mm;
+      }
+      h1,
+      h2 {
+        font-size: 32pt;
+      }
+      .motion,
+      footer {
+        display: none;
+      }
+      .tiles i {
+        height: 65px;
+      }
+      section img {
+        max-height: 42vh;
+        object-fit: contain;
+      }
+    }
+  </style>
+  <main id="start">
+    <header>
+      <img src="buro.svg" alt="Бюро стрижек" />
+      <div>Всеволожск<br />Интерьер · Эскиз 03</div>
+    </header>
+    <img
+      src="waiting.png"
+      alt="Новая зона ожидания у входа с двухместным театральным рядом и радиолой"
+    />
+    <section class="grid">
+      <h1>Три кресла и пластинка</h1>
+      <div>
+        <p>
+          У окна стригут, у радиолы ждут своей очереди. Из любого кресла в
+          зеркале видно дневной свет и пару графических плакатов. Во время
+          стрижки рабочий свет включён независимо от декоративных подвесов.
+        </p>
+        <p>
+          Узнаваемая деталь «Бюро» — зелёное кресло между двумя рыжими. Этот же
+          рисунок уже есть в разделе «О нас».
+        </p>
+        <div class="links">
+          <a href="#film">3D-проходы</a><a href="#desk">Стойка</a
+          ><a href="#layout">Схема зала</a><a href="#start-up">Открытие</a>
+        </div>
+      </div>
+    </section>
+    <section class="dark motion" id="film">
+      <div class="line"><b>01</b> Первая версия · 10 секунд</div>
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        poster="first.png"
+        src="buro.mp4"
+        aria-label="Два прохода камеры по эскизной 3D-модели"
+      ></video>
+      <div class="links">
+        <a href="shot-1.mp4" download="Зал.mp4">Скачать общий план ↓</a
+        ><a href="shot-2.mp4" download="Радиола.mp4"
+          >Скачать уголок ожидания ↓</a
+        >
+      </div>
+      <p class="note">
+        Архивные проходы до перестановки. Новое расположение мебели и света
+        смотри в разделах 03, 04 и 06 и в модели Blender.
+      </p>
+    </section>
+    <section>
+      <div class="line"><b>02</b> Цвет и материал</div>
+      <div class="grid">
+        <h2>Одна зелёная стена</h2>
+        <p>
+          Сливочный фон оставляем у лиц и зеркал. Оливковый отдаём стене с
+          буквами. Орех повторяем на столешнице и радиоле. Хром появляется там,
+          где он нужен креслу и светильникам.
+        </p>
+      </div>
+      <div class="tiles">
+        <div><i style="--c: #ebdaba"></i>Лён<span>#EBDABA</span></div>
+        <div><i style="--c: #52583a"></i>Олива<span>#52583A</span></div>
+        <div><i style="--c: #905532"></i>Орех<span>#905532</span></div>
+        <div><i style="--c: #b95328"></i>Коньяк<span>#B95328</span></div>
+        <div><i style="--c: #303d2e"></i>Хвоя<span>#303D2E</span></div>
+      </div>
+      <div class="grid">
+        <div>
+          <h3>Отделка</h3>
+          <p>
+            Матовая моющаяся краска, светлый коммерческий линолеум с мелким
+            крапом, столешница из ламината под орех с закрытой кромкой.
+            Сохраняем существующий пол, если он ровный и хорошо моется.
+          </p>
+        </div>
+        <div>
+          <h3>Проба на месте</h3>
+          <p>
+            HEX даёт ориентир на экране. Возьми по два выкраса льна и оливы
+            формата А3. Поставь рядом с образцами обивки и столешницы. Посмотри
+            утром и после заката при рабочем свете.
+          </p>
+        </div>
+      </div>
+      <img
+        loading="lazy"
+        src="details.png"
+        alt="Фактура ореха, хром, янтарный флакон и светлый текстиль"
+      />
+    </section>
+    <section class="dark">
+      <div class="line"><b>03</b> Рабочее место</div>
+      <div class="grid">
+        <h2>Как видеть переход на затылке</h2>
+        <div class="rows">
+          <div>
+            <h3>Зеркала</h3>
+            <p>
+              Три арки шириной около 106 см. Если фигурный раскрой дорогой,
+              взять прямоугольные зеркала и выкрасить арки на стене за ними.
+            </p>
+          </div>
+          <div>
+            <h3>Рабочий свет для фейда</h3>
+            <p>
+              Четыре широкие матовые линии поперёк ряда кресел дают свет с обеих
+              сторон каждого места. Ещё три короткие секции за спинками
+              направлены к затылку. Вертикальные рассеиватели у зеркал
+              подсвечивают лицо и виски. Тёплые шары включаются отдельно.
+            </p>
+            <p>
+              Для пробы — 4000 К, Ra от 90, диммирование без заметного мерцания.
+              Ориентир для зоны стрижки — от 500 лк по
+              <a href="https://www.lights.co.uk/hair-salon-lighting"
+                >рекомендациям по освещению салонов</a
+              >. Свет в модели условный. Для расчёта нужны фотометрические файлы
+              светильников и высота потолка.
+            </p>
+          </div>
+          <div>
+            <h3>Проба на одном кресле вечером</h3>
+            <p>
+              Отключи подвесы. Посади человека, выставь рабочую высоту. Сравни
+              люксметром освещённость слева и справа на уровне виска, за ушами и
+              на затылке, ориентируя датчик наружу по касательной плоскости
+              головы. Повтори с мастером и поднятой машинкой. Если тень руки
+              маскирует линию, измени положение бокового света. Проверь блики в
+              зеркале и повтори при дневном свете.
+            </p>
+          </div>
+          <div>
+            <h3>Хранение</h3>
+            <p>
+              В нижних модулях спрятать провода и запас расходников. Чистые
+              полотенца держать в закрытом шкафу, использованные — в отдельной
+              ёмкости. Оставить доступ к розеткам и креплениям.
+            </p>
+          </div>
+        </div>
+      </div>
+      <img
+        loading="lazy"
+        src="work.png"
+        alt="Модель рабочего света с боковыми рассеивателями"
+      />
+    </section>
+    <section>
+      <div class="line"><b>04</b> Зона ожидания</div>
+      <div class="grid">
+        <h2>Пока играет сторона А</h2>
+        <p>
+          У входной стены справа — два откидных места на общей раме. Ширина
+          секции около 123 см. Оливковая моющаяся обивка, деревянные
+          подлокотники и тихий ход сидений. Устойчивый столик Ø36 см стоит
+          сбоку, за пределами прохода. При покупке проверь крепление секции,
+          удобство посадки и подъёма для старших гостей.
+        </p>
+      </div>
+      <img
+        loading="lazy"
+        src="seats.png"
+        alt="Модель двухместного ряда у двери и радиолы на соседней стене"
+      />
+      <p class="note">
+        Радиолу сдвинули на 123 см вдоль оливковой стены к входу. До включения
+        проверь её у мастера. Для напитков оставь поднос с бортиком на столике.
+      </p>
+      <div class="grid space">
+        <div>
+          <h3>Вывеска и печать</h3>
+          <p>
+            На стене — кремовые буквы из матовой плёнки. На двери — двухстрочный
+            знак и часы работы. Для изготовления бери исходный знак по ссылке, в
+            эскизах форма букв приблизительная.
+          </p>
+        </div>
+        <div>
+          <h3>Связь с сайтом</h3>
+          <p>
+            Golos Text для прайса и навигации. Бумага #F6EBCF, текст #27281D,
+            зелёный #303D2E. Яркий #F66A34 оставляем для указателя записи и
+            небольших деталей на карточках.
+          </p>
+          <div class="links">
+            <a href="buro.svg" download="Бюро.svg">Скачать знак SVG ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="desk" class="dark">
+      <div class="line"><b>05</b> У входа</div>
+      <div class="grid">
+        <h2>Стойка администратора</h2>
+        <div>
+          <p>
+            Если зайти с улицы, стойка будет слева, ожидание у радиолы — справа.
+            Администратор сидит лицом к трём креслам, дверь видна сбоку. На
+            картинке смотрим из зала к выходу.
+          </p>
+          <p>
+            Стол 110 × 55 см, за ним около 95 см до стены. На столе планшет с
+            журналом, терминал и небольшая лампа. Питание подвести со стороны
+            стены, вдали от прохода. Пока работаешь один, здесь удобно принимать
+            оплату и записывать на следующий визит.
+          </p>
+        </div>
+      </div>
+      <img
+        loading="lazy"
+        src="reception.png"
+        alt="Вид из зала на стойку с оливковым фасадом и оранжевой лампой рядом с входной дверью"
+      />
+      <p class="note">
+        До заказа примерь стул и проверь, что администратор может свободно выйти
+        из-за стойки при открытой двери. Соседство с мойкой уточним после
+        привязки воды и слива.
+      </p>
+    </section>
+    <section id="layout">
+      <div class="line"><b>06</b> Эскиз · 6 × 5 м</div>
+      <div class="grid">
+        <svg
+          class="plan"
+          viewBox="0 0 660 570"
+          role="img"
+          aria-label="План рабочего зала с окнами слева, креслами сверху, ожиданием справа, стойкой слева от входа и предполагаемой мойкой внизу"
+        >
+          <defs>
+            <g id="seat">
+              <circle r="38" fill="#d2c4a4" />
+              <rect x="-32" y="-29" width="64" height="58" rx="10" />
+              <path
+                d="M-33 24H33M-36 12V-22M36 12V-22"
+                stroke="#382919"
+                stroke-width="5"
+                fill="none"
+              />
+            </g>
+          </defs>
+          <path
+            d="M30 530V30H630V530H435M335 530H30"
+            fill="#f9f0d7"
+            stroke="#303d2e"
+            stroke-width="7"
+          />
+          <path d="M30 70V475" stroke="#98b9ad" stroke-width="10" />
+          <path
+            d="M435 530V430A100 100 0 0 0 335 530"
+            stroke="#916444"
+            stroke-width="2"
+            fill="none"
+            stroke-dasharray="6 4"
+          />
+          <rect x="42" y="36" width="576" height="46" fill="#905532" />
+          <text class="inv" x="330" y="65">Столешница · 5,78 м</text>
+          <g fill="#b95328">
+            <use href="#seat" x="150" y="180" />
+            <use href="#seat" x="330" y="180" fill="#435237" />
+            <use href="#seat" x="510" y="180" />
+          </g>
+          <path
+            d="M150 236v16m0-8h180m0-8v16m0-8h180m0-8v16"
+            stroke="#535a40"
+            fill="none"
+          />
+          <text x="240" y="268">1,80 м</text>
+          <text x="420" y="268">1,80 м</text>
+          <rect x="580" y="338" width="46" height="94" fill="#905532" />
+          <text class="inv" x="608" y="385" transform="rotate(-90 608 385)">
+            Радиола
+          </text>
+          <g fill="#52583a" stroke="#905532" stroke-width="4">
+            <rect x="459" y="466" width="56" height="57" rx="8" />
+            <rect x="517" y="466" width="56" height="57" rx="8" />
+          </g>
+          <circle cx="606" cy="479" r="18" fill="#905532" />
+          <text x="515" y="451">Ожидание</text>
+          <path
+            d="M550 180H628M550 175v10M628 175v10"
+            stroke="#905532"
+            stroke-width="2"
+          />
+          <text x="587" y="167">80 см</text>
+          <path
+            d="M510 218L580 338"
+            stroke="#905532"
+            stroke-width="2"
+            stroke-dasharray="6 4"
+          />
+          <text x="324" y="350">Свободный проход</text>
+          <rect
+            x="60"
+            y="383"
+            width="125"
+            height="135"
+            rx="12"
+            stroke="#303d2e"
+            stroke-dasharray="5 5"
+            fill="#e1dec6"
+          />
+          <text x="122" y="456">Мойка ?</text>
+          <rect
+            x="210"
+            y="380"
+            width="110"
+            height="55"
+            rx="5"
+            fill="#52583a"
+            stroke="#905532"
+            stroke-width="4"
+          />
+          <text class="inv" x="265" y="413">Стойка</text>
+          <rect x="243" y="458" width="44" height="44" rx="10" fill="#b95328" />
+          <path d="M244 495H286" stroke="#74361d" stroke-width="4" />
+          <text x="385" y="556">Вход ↑</text>
+          <text x="330" y="21">6,00 м</text>
+          <text x="64" y="229" transform="rotate(-90 64 229)">Окна · 5 м</text>
+        </svg>
+        <div class="rows">
+          <div>
+            <h3>30 м² открытого зала</h3>
+            <p>
+              Это условный размер клиентской зоны. Санузел и подсобка в эти 30
+              м² не заложены. Вход и мойка на схеме — гипотеза до осмотра
+              помещения. В 3D показаны мебель и отделка.
+            </p>
+          </div>
+          <div>
+            <h3>Что проверить на просмотре</h3>
+            <p>
+              Замерь простенки, высоту потолка и положение стояка. Отметь слив,
+              горячую и холодную воду, вентиляцию, щит и открывание двери.
+              Расположение мойки выбирай после проверки подключения.
+            </p>
+          </div>
+          <div>
+            <h3>Обход правого кресла</h3>
+            <p>
+              До боковой стены от подлокотника около 80 см. При развороте
+              подножки к стене зазор может сократиться до 47 см. Для свободного
+              обхода примерь складную подножку. Между подлокотниками соседних
+              мест около метра. Проверь движение двух мастеров одновременно с
+              тележками.
+            </p>
+          </div>
+          <div>
+            <h3>До заказа мебели</h3>
+            <p>
+              Разметь кресла малярной лентой с шагом 1,8 м. Проверь полный
+              поворот с подножкой, откинутую спинку, тележку и проход за
+              мастером. Это ориентиры для примерки, рабочий чертёж появится
+              после обмера.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="start-up" class="brand">
+      <div class="line"><b>07</b> Очередность закупок</div>
+      <div class="grid">
+        <div>
+          <h2>Старт с 300 000 ₽</h2>
+          <p class="space">
+            Если первый месяц и залог по 40 000 ₽ входят в общий бюджет, после
+            них остаётся 220 000 ₽. Ещё 40 000 ₽ предлагаю сохранить на
+            следующий месяц аренды. Лимит на запуск в этом сценарии — 180 000 ₽.
+          </p>
+        </div>
+        <div class="rows">
+          <div>
+            <h3>Сначала помещение</h3>
+            <p>
+              Получить расчёт воды, слива, электрики и света. Если нужна
+              серьёзная переделка, сравнить итог с арендой готовой
+              парикмахерской.
+            </p>
+          </div>
+          <div>
+            <h3>Затем первое рабочее место</h3>
+            <p>
+              Заложить подключения для трёх мест. При работе в одиночку сначала
+              купить одно исправное кресло, мойку, зеркало, рабочий свет,
+              хранение и необходимое оснащение для обработки инструментов.
+            </p>
+          </div>
+          <div>
+            <h3>После первых записей</h3>
+            <p>
+              Добавить остальные кресла по мере загрузки. Радиолу, декоративные
+              подвесы и панели покупать из остатка. Суммы выше — сценарий
+              распределения денег. Цены оборудования и ремонта ещё предстоит
+              собрать.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <details style="padding: 3vw 6vw">
+      <summary>
+        Первые эскизы до перестановки · материалы и вечерний свет
+      </summary>
+      <img loading="lazy" src="hall.png" alt="Первый эскиз зала" /><img
+        loading="lazy"
+        src="evening.png"
+        alt="Декоративный свет вечером"
+      /><img loading="lazy" src="radio.png" alt="Прежнее положение радиолы" />
+    </details>
+    <footer>Бюро стрижек · Всеволожск <a href="#start">Наверх ↑</a></footer>
+  </main>
+</html>

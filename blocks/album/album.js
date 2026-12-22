@@ -1,13 +1,57 @@
+function revealAlbum(root) {
+  if (!("IntersectionObserver" in window) || window.self !== window.top) return;
+  root.classList.add("album--waiting");
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      root.classList.replace("album--waiting", "album--ready");
+    },
+    { threshold: 0.2 },
+  );
+  observer.observe(root.querySelector(".album__stack"));
+}
+
 function initAlbum(root) {
   const part = (name) => root.querySelector(`[data-${name}]`);
   const { cards, catalog } = JSON.parse(part("album-data").textContent);
   const card = part("card");
   const photo = part("photo");
-  const sheets = root.querySelectorAll("[data-sheet]");
+
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const picker = part("picker");
   const grid = part("grid");
-  const browse = document.querySelector(
+  const strip = part("strip");
+  const frames = cards.map((item, index) => {
+    const frame = document.createElement("button");
+    frame.className = "album__frame";
+    frame.setAttribute("aria-label", "Показать " + item.title);
+    frame.title = item.title;
+    const image = new Image();
+    image.src = item.image;
+    image.alt = "";
+    frame.append(image);
+    frame.addEventListener("click", () => show(index));
+    return frame;
+  });
+  strip.append(...frames);
+  function centerFrame(animate) {
+    const visible = Math.round(strip.clientWidth / frames[current].offsetWidth);
+    const first = Math.max(0, current - Math.floor(visible / 2));
+    strip.scrollTo({
+      left: frames[first].offsetLeft,
+      behavior: animate && !reducedMotion.matches ? "smooth" : "instant",
+    });
+  }
+  new ResizeObserver(() => centerFrame(false)).observe(strip);
+  strip.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    show(current + step);
+    frames[current].focus({ preventScroll: true });
+  });
+  const browse = document.querySelectorAll(
     '[data-browse][aria-controls="' + picker.id + '"]',
   );
   let current = 0;
@@ -34,15 +78,16 @@ function initAlbum(root) {
     [...grid.children].forEach((choice, i) =>
       choice.setAttribute("aria-pressed", i === current),
     );
+    frames.forEach((frame, i) => {
+      frame.tabIndex = i === current ? 0 : -1;
+      frame.setAttribute("aria-pressed", i === current);
+    });
+    centerFrame(true);
     part("tip").textContent = item.tip;
     part("request").textContent = item.request;
     part("count").textContent = [current + 1, cards.length]
       .map((n) => String(n).padStart(2, "0"))
       .join(" / ");
-    sheets.forEach((sheet, i) => {
-      const next = cards[(current + i + 1) % cards.length];
-      sheet.style.setProperty("--image", `url("${next.image}")`);
-    });
     setFlipped(flipped);
   }
 
@@ -90,7 +135,9 @@ function initAlbum(root) {
   }
 
   grid.append(...cards.map(createChoice));
-  browse?.addEventListener("click", () => picker.showModal());
+  browse.forEach((button) =>
+    button.addEventListener("click", () => picker.showModal()),
+  );
   picker.addEventListener("click", (event) => {
     if (event.target !== picker) return;
     const rect = picker.getBoundingClientRect();
@@ -139,6 +186,7 @@ function initAlbum(root) {
     show(detail.index, detail.flipped),
   );
   show(0);
+  if (!reducedMotion.matches) revealAlbum(root);
 }
 
 document.querySelectorAll("[data-album]").forEach(initAlbum);

@@ -301,3 +301,19 @@ form {
     margin: 8px;
   }
 }
+#create-service {
+  float: none;
+}
+#create-service .row label {
+  flex: 1;
+  margin: 0;
+}
+#create-service [role="alert"] {
+  color: var(--red);
+}
+#fields > .primary {
+  margin-bottom: 14px;
+}
+#fields .row select {
+  min-width: 0;
+}

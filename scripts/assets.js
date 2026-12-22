@@ -12,6 +12,7 @@ const blocks = [
   "about",
   "contacts",
   "footer",
+  "legal",
 ];
 const source = (path) =>
   readFileSync(new URL("../blocks/" + path, import.meta.url), "utf8");
@@ -19,5 +20,9 @@ const source = (path) =>
 export const assets = {
   "/style.css": () =>
     blocks.map((name) => source(`${name}/${name}.css`)).join("\n"),
+  "/trim.js": () => source("page/trim.js"),
+  "/services.js": () => source("services/services.js"),
+  "/about.js": () => source("about/about.js"),
+  "/header.js": () => source("header/header.js"),
   "/album.js": () => source("album/album.js"),
 };

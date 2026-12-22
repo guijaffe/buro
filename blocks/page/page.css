@@ -21,9 +21,10 @@
 }
 html {
   --gutter: 6vw;
+  --trim: clamp(34px, 4.2vw, 80px);
   --header-height: 94px;
   --font-body: "Golos Text", sans-serif;
-  --font-display: Literata, serif;
+  --font-display: "Golos Text", sans-serif;
   scroll-behavior: smooth;
 }
 
@@ -39,7 +40,7 @@ html {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.055;
+  opacity: 0.087;
   z-index: 5;
   background: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
 }
@@ -70,4 +71,64 @@ button:hover {
   html {
     --header-height: 74px;
   }
+}
+.page__trim {
+  height: var(--trim);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 60'%3E%3Cpath fill='%23f66a34' d='M0 60A60 60 0 0 1 60 0H120A60 60 0 0 1 60 60ZM240 0h60v60a60 60 0 0 1-60-60M360 60A60 60 0 0 1 420 0v60Z'/%3E%3Cpath fill='%23303d2e' d='M60 60a60 60 0 0 1 60-60v60ZM120 0h60v60a60 60 0 0 1-60-60M300 60a60 60 0 0 1 60-60v60ZM420 0h60a60 60 0 0 1-60 60Z'/%3E%3Cpath fill='%23d3a449' d='M180 60V0a60 60 0 0 1 60 60ZM300 0h60a60 60 0 0 1-60 60ZM420 60a60 60 0 0 1 60-60v60Z'/%3E%3C/svg%3E")
+    center/auto 100% repeat-x;
+  background: var(--paper) var(--pattern);
+}
+.page__trim-row {
+  display: flex;
+  flex: none;
+}
+.page__trim-tile {
+  visibility: hidden;
+  background: var(--paper);
+  width: var(--trim);
+  overflow: hidden;
+}
+.page__trim-tile::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--pattern);
+  background-position: calc(-1 * var(--piece) * var(--trim)) 0;
+  background-size: 800% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page__trim-row--wave .page__trim-tile {
+    animation: trim-paper 640ms var(--delay);
+  }
+  .page__trim-row--wave .page__trim-tile::before {
+    animation: trim-turn 640ms var(--delay) cubic-bezier(0.42, 0, 0.22, 1);
+  }
+  .page__trim-tile:nth-child(even) {
+    --turn: -1;
+  }
+}
+@keyframes trim-paper {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+@keyframes trim-turn {
+  0%,
+  100% {
+    transform: none;
+  }
+  44% {
+    transform: rotate(calc(var(--turn, 1) * 90deg)) scale(0.86);
+  }
+  80% {
+    transform: rotate(calc(var(--turn, 1) * -5deg));
+  }
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }

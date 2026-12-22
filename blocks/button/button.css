@@ -1,28 +1,41 @@
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 36px);
   background: var(--accent);
-  color: var(--paper);
+  color: var(--ink);
   font-weight: 600;
-  padding: 17px 32px;
-  border-radius: 4px;
-  transition: background 0.2s;
+  font-size: clamp(17px, 1.4vw, 26px);
+  padding: 1em 1.45em;
+  border-radius: 100px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  letter-spacing: -0.025em;
 }
-
+.arrow {
+  display: inline-block;
+  width: 1.3em;
+  height: auto;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.button .arrow {
+  transform: rotate(-35deg);
+}
 .button:hover {
-  color: white;
-  background: #742414;
+  background: #ff935c;
+  color: var(--ink);
+  transform: translateY(-2px);
 }
-
-@media (max-width: 800px) {
-  .button--compact-mobile {
-    padding: 0 0 3px;
-    color: var(--accent);
-    background: none;
-    border-bottom: 1px solid;
-    border-radius: 0;
+@media (max-width: 480px) {
+  .button {
+    font-size: 16px;
+    padding: 16px 21px;
+    gap: 14px;
   }
-  .button--compact-mobile:hover {
-    background: none;
-    color: var(--ink);
+  .hero__price {
+    font-size: 12px;
   }
 }

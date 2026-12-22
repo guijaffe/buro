@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Бюро стрижек • Смета закупок</title>
+  <style>
+    body {
+      background: #f6ebcf;
+      color: #303d2e;
+      font: 16px/1.45 system-ui;
+      margin: auto;
+      max-width: 1120px;
+      padding: 4vw;
+    }
+    header {
+      background: #303d2e;
+      color: #f6ebcf;
+      padding: 4vw;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 66px);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin: 20px 0;
+    }
+    p {
+      max-width: 78ch;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #827962;
+      background: #fff9ed;
+      color: #303d2e;
+      padding: 7px;
+      border-radius: 4px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    label {
+      display: inline-block;
+      margin: 5px 10px 6px 0;
+    }
+    input {
+      width: 85px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 105px 65px 106px;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid #a79873;
+      padding: 13px 0;
+    }
+    small {
+      display: block;
+      color: #575c49;
+      font-size: 14px;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 3px;
+    }
+    article b {
+      text-align: right;
+    }
+    article input {
+      box-sizing: border-box;
+      width: 100%;
+    }
+    output {
+      display: block;
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 12px 0;
+    }
+    .warn {
+      color: #ffa37b;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 32px;
+      border-top: 2px solid;
+      padding: 24px 0;
+    }
+    @media (max-width: 680px) {
+      article {
+        grid-template-columns: 1fr 62px 110px;
+      }
+      article div {
+        grid-column: 1/-1;
+      }
+      select {
+        font-size: 14px;
+      }
+      header {
+        padding: 18px;
+      }
+    }
+    @media print {
+      article {
+        break-inside: avoid;
+      }
+      button {
+        display: none;
+      }
+    }
+  </style>
+  <header>
+    БЮРО СТРИЖЕК　 /　 ВСЕВОЛОЖСК　 /　22.12.2026
+    <h1>Закупки к открытию</h1>
+    <select id="mode" aria-label="Сценарий">
+      <option>Три места · новые кресла</option>
+      <option>Три места · цель для б/у</option>
+      <option>Одно место · весь интерьер</option>
+      <option>Одно место · поэтапный старт</option>
+    </select>
+    <p>
+      <label
+        >Бюджет
+        <input id="budget" type="number" min="0" value="300000" /></label
+      ><label
+        >Аренда <input id="rent" type="number" min="0" value="40000" /></label
+      ><label
+        >Залог <input id="deposit" type="number" min="0" value="40000" /></label
+      ><label
+        >Запас на аренду <input id="buffer" type="number" min="0" value="0"
+      /></label>
+    </p>
+    <output id="result" aria-live="polite"></output>
+    <div id="parts"></div>
+  </header>
+  <p>
+    Цены в рублях. Ссылки ведут на каталоги и объявления из поисковой выдачи.
+    Открыть карточки и подтвердить остатки не удалось. На Авито доступ
+    ограничен. «Лимит» означает мою оценку, которую нужно заменить предложением
+    продавца. Количества условные, без привязки к метражу.
+  </p>
+  <p>
+    Меняй цены и количество. Для расчёта без аренды и залога поставь в этих
+    полях нули. Правки сохраняются в этом браузере для каждого варианта, если
+    доступно локальное хранилище.
+  </p>
+  <button id="reset">Сбросить выбранный вариант</button>
+  <button onclick="print()">Распечатать</button>
+  <h2>Цена за единицу × количество</h2>
+  <section id="items"></section>
+  <footer>
+    <h2>Где ещё смотреть</h2>
+    <p>
+      Установи на Авито регион «Санкт-Петербург и Ленинградская область».
+      Дополнительно ищи «закрытие барбершопа», «распродажа салона красоты» и
+      «оборудование парикмахерской комплект». В каждой строке есть поисковая
+      фраза. Для крупных вещей сравнивай цену с доставкой до Всеволожска.
+    </p>
+    <p>
+      Другие варианты из выдачи Копейкино.
+      <a
+        href="https://kopeikino.ru/sankt-peterburg/parikmaherskoe/moyka_parikmaherskaya_pietranera_847597"
+        >Pietranera, 21 000 ₽, 9-я Советская, 22</a
+      >
+      ·
+      <a
+        href="https://kopeikino.ru/sankt-peterburg/parikmaherskoe/moyka_parikmaherskaya_865059"
+        >Мойка, 10 000 ₽, Рябовское шоссе, 121к4</a
+      >
+      ·
+      <a
+        href="https://kopeikino.ru/sankt-peterburg/parikmaherskoe/parikmaherskoe-kreslo"
+        >Два кресла на гидравлике, в объявлении 6 000 ₽, Беринга, 27/2</a
+      >. Для дешёвой мойки уточнить комплектность, для кресел — цену за штуку,
+      наклон, фиксацию и подголовник. В смете эти варианты не учтены.
+    </p>
+    <p>
+      Расчёт предполагает готовые пол, воду, канализацию, электрику и
+      вентиляцию, свои машинки и ножницы, работу без наёмного администратора. Не
+      учтены комиссия агенту, капитальный ремонт, зарплаты, кассовое
+      оборудование, реклама, коммунальные расходы и прочие текущие платежи.
+      Перед договором уточни эти расходы. Залог входит в необходимую сумму на
+      руках.
+    </p>
+  </footer>
+  <script>
+    const rows = [
+      [
+        "Кресло МД-9229",
+        36000,
+        1,
+        3,
+        "https://spb.zibrof.ru/parikmakherskoe-kreslo-md-9229-s-otkidnoy-spinkoy/",
+        "Барберское кресло гидравлика подголовник",
+        "Цвет и фиксацию поворота уточнить. В сценарии б/у лимит 18 000 за штуку.",
+      ],
+      [
+        "Обивка под коньяк или оливу",
+        6000,
+        1,
+        3,
+        "",
+        "Перетяжка парикмахерских кресел",
+        "Обнулить при подходящем цвете. Получить расчёт с материалом.",
+      ],
+      [
+        "Мойка с креслом",
+        20000,
+        1,
+        1,
+        "https://avirona.ru/ad/parikmakherskaya-moyka-kreslo-e2c6d211",
+        "Парикмахерская мойка с креслом",
+        "Б/у, Вознесенский проспект, 47. Проверить керамику, смеситель и слив.",
+      ],
+      [
+        "Арка Mirror-2",
+        5480,
+        1,
+        3,
+        "https://spb.defo.ru/catalog/mirror-2/",
+        "Зеркало арочное настенное",
+        "Бюджетный аналог без ореховой рамы. Размер после замера.",
+      ],
+      [
+        "Тележка Grand Plus",
+        3500,
+        1,
+        3,
+        "https://terlion.ru/oborudovanie-dlya-parikmakherskikh/parikmakherskie-telezhki/",
+        "Тележка парикмахерская",
+        "По одной на мастера.",
+      ],
+      [
+        "Орех Пекан, лист",
+        5120,
+        1,
+        2,
+        "https://mdmebel.com/mebel-dlya-kuhni/stoleshnici-/stoleshnici-26mm/stoleshnica-26-mm-oreh-pekan-95",
+        "Столешница орех остатки",
+        "Условное число листов. Раскрой после замера.",
+      ],
+      [
+        "Кромка, опоры, рамы и крепёж",
+        7000,
+        1,
+        1,
+        "",
+        "Распил ЛДСП кромление",
+        "Отдельно запросить обработку торцов и сборку.",
+      ],
+      [
+        "Navigator 93877, 4000 К, Ra 90",
+        2211,
+        3,
+        7,
+        "https://elgroup24.ru/series/dpo-02/",
+        "Navigator 93877",
+        "Ориентир для потолка. Количество условное, проверить тени, мерцание и совместимость с управлением.",
+      ],
+      [
+        "Свет по бокам зеркал",
+        3000,
+        1,
+        3,
+        "",
+        "Светильник линейный 4000К CRI90",
+        "Лимит на пару. Проверить свет на висках и затылке.",
+      ],
+      [
+        "Опаловые подвесы",
+        3000,
+        1,
+        2,
+        "",
+        "Подвес шар молочное стекло",
+        "Включать отдельно.",
+      ],
+      [
+        "Стойка Бридж, арт. 0502",
+        8000,
+        1,
+        1,
+        "https://www.imin.ru/stoyki-administratora-resepshn-spb/",
+        "Ресепшен салон красоты б/у",
+        "База под оливковый фасад. Подтвердить комплектацию и отделку.",
+      ],
+      [
+        "Стул, лампа и доработка стойки",
+        5000,
+        1,
+        1,
+        "",
+        "Лампа гриб винтаж стул",
+        "Планшет заменяет свой телефон.",
+      ],
+      [
+        "Два места в театральном ряду",
+        14000,
+        1,
+        1,
+        "",
+        "Кресла актового зала секция 2 места",
+        "За секцию целиком. Уточнить обивку, опоры и крепление.",
+      ],
+      [
+        "Столик орех на одной ножке",
+        3379,
+        1,
+        1,
+        "https://druzhimroom.ru/catalog/stolik-pristavnoy-kruglyy-v-stile-retro-na-tochenoy-nozhke-oreh-i-chernyy-40-54?from=PRODUCT",
+        "Столик приставной орех круглый",
+        "Ориентир из каталога, уточнить доставку в область.",
+      ],
+      [
+        "Ригонда с проверкой",
+        12000,
+        1,
+        1,
+        "",
+        "Радиола Ригонда 102 на ножках",
+        "Лимит с диагностикой. Не закладывает полную реставрацию.",
+      ],
+      [
+        "Покраска и мелкая отделка",
+        12000,
+        1,
+        1,
+        "",
+        "Краска моющаяся интерьерная",
+        "Своими силами. Пол и потолок сохраняем.",
+      ],
+      [
+        "Плёнка с логотипом, постер, крючки",
+        5000,
+        1,
+        1,
+        "",
+        "Плоттерная резка плёнки",
+        "Без фасадной конструкции.",
+      ],
+      [
+        "Монтаж света и электрика",
+        12000,
+        1,
+        1,
+        "",
+        "Электрик монтаж светильников",
+        "Только готовая проводка, без нового щита.",
+      ],
+      [
+        "Подключение мойки",
+        7000,
+        1,
+        1,
+        "",
+        "Подключение парикмахерской мойки",
+        "Вода и слив рядом.",
+      ],
+      [
+        "Шкаф и хранение",
+        6000,
+        1,
+        1,
+        "",
+        "Шкаф закрытый салон красоты",
+        "Чистое и использованное хранить раздельно.",
+      ],
+      [
+        "Обработка инструментов, бельё и расходники",
+        15000,
+        1,
+        1,
+        "",
+        "Оборудование для обработки инструментов",
+        "Предварительный запас. Проверить фактический состав до аренды. Личные инструменты уже есть.",
+      ],
+      [
+        "Доставка, подъём, сборка",
+        10000,
+        1,
+        1,
+        "",
+        "Грузовое такси грузчики Всеволожск",
+        "Уточнить число адресов и вес.",
+      ],
+      [
+        "Непредвиденные расходы",
+        15000,
+        1,
+        1,
+        "",
+        "Резерв",
+        "Не заменяет оборотные деньги.",
+      ],
+    ];
+    const el = (id) => document.getElementById(id),
+      money = (x) => Math.round(x).toLocaleString("ru-RU") + " ₽",
+      fields = ["budget", "rent", "deposit", "buffer"];
+    let data, key;
+    function render(reset = false) {
+      const m = el("mode").selectedIndex;
+      key = "buro-costs-1-" + m;
+      data = rows.map((r, i) => [
+        i === 0 && (m === 1 || m === 3) ? 18000 : r[1],
+        r[m < 2 ? 3 : 2],
+      ]);
+      if (m === 3) {
+        for (let i of [9, 13, 14]) data[i][1] = 0;
+        data[12][0] = 4000;
+      }
+      let top = [300000, 40000, 40000, m === 3 ? 40000 : 0];
+      try {
+        let last = JSON.parse(localStorage.getItem(key));
+        if (last && !reset) {
+          data = last.data;
+          top = last.top;
+        }
+      } catch {}
+      fields.forEach((f, i) => (el(f).value = top[i]));
+      el("items").innerHTML = rows
+        .map(
+          ([name, price, one, three, url, query, note], i) =>
+            "<article><div><strong>" +
+            (i === 0 && [1, 3].includes(m)
+              ? "Кресло б/у"
+              : i === 12 && m === 3
+                ? "Два простых стула"
+                : name) +
+            "</strong><small>" +
+            (url
+              ? '<a target="_blank" rel="noopener" href="' +
+                url +
+                '">Ориентир ' +
+                money(price) +
+                "</a> · "
+              : "") +
+            '<span id="tag' +
+            i +
+            '"></span></small><details><summary>Что искать и проверить</summary>«' +
+            (i === 12 && m === 3 ? "Два венских стула" : query) +
+            "». " +
+            (i === 12 && m === 3 ? "Театральный ряд позже." : note) +
+            "</details></div>" +
+            data[i]
+              .map(
+                (v, j) =>
+                  '<input aria-label="' +
+                  name +
+                  (j ? " количество" : " цена") +
+                  '" min="0" type="number" value="' +
+                  v +
+                  '">',
+              )
+              .join("") +
+            "<b></b></article>",
+        )
+        .join("");
+      calc();
+    }
+    function calc() {
+      let sum = 0,
+        quoted = 0;
+      const top = fields.map((f) => Math.max(0, +el(f).value));
+      document.querySelectorAll("article").forEach((a, i) => {
+        const [price, n] = (data[i] = Array.from(
+          a.querySelectorAll("input"),
+          (x) => Math.max(0, +x.value),
+        ));
+        const cost = price * n;
+        sum += cost;
+        const ref = rows[i][4] && price === rows[i][1];
+        if (ref) quoted += cost;
+        el("tag" + i).textContent = ref ? "Цена из выдачи" : "Лимит";
+        a.querySelector("b").textContent = money(cost);
+      });
+      const total = sum + top[1] + top[2] + top[3],
+        delta = top[0] - total;
+      el("result").textContent =
+        money(total) +
+        " · " +
+        (delta < 0 ? "не хватает " : "остаток ") +
+        money(Math.abs(delta));
+      el("result").className = delta < 0 ? "warn" : "";
+      el("parts").textContent =
+        "Оснащение и запуск " +
+        money(sum) +
+        "  /  по ценам из выдачи " +
+        money(quoted) +
+        "  /  оценочные лимиты " +
+        money(sum - quoted);
+      try {
+        localStorage.setItem(key, JSON.stringify({ data, top }));
+      } catch {}
+    }
+    el("mode").onchange = () => render();
+    el("reset").onclick = () => render(true);
+    document.addEventListener("input", (e) => {
+      if (e.target.tagName === "INPUT") calc();
+    });
+    render();
+  </script>
+</html>

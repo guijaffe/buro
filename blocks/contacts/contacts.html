@@ -15,8 +15,8 @@
       <a class="contacts__phone" href="tel:{{phoneNumber}}">{{opening.phone}}</a>
     </p>
     {{/if}}
-    {{#if opening.booking}}
-    <a class="button button--compact-mobile" href="{{opening.booking}}">{{opening.button}}</a>
+    {{#if canBook}}
+    <a class="button button--compact-mobile" href="{{bookingUrl}}">{{opening.button}}</a>
     {{/if}}
   </div>
 </section>

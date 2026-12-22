@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {{> social}}
+    <title>Запись · Бюро стрижек</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/booking/style.css" />
+    <script type="module" src="/booking/app.js"></script>
+  </head>
+  <body class="page">
+    <header class="mast">
+      <a class="mast__brand" href="/">Бюро <i>стрижек</i></a>
+      <nav></nav>
+    </header>
+    <main>
+      <div class="notice">Закрытое превью · Используйте вымышленные данные</div>
+      <p class="footer__links"><a href="/legal.html#terms">Условия записи</a><a href="/legal.html#privacy">Политика обработки данных</a></p>
+      <div id="screen">Загружаем расписание…</div>
+      <p role="alert" id="error"></p>
+    </main>
+    <dialog><form id="edit"></form></dialog>
+  </body>
+</html>

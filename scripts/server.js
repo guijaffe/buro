@@ -1,3 +1,5 @@
+import { createBot } from "./telegram.js";
+import { calendar, deliver, validateServices } from "./calendar.js";
 import { assets } from "./assets.js";
 import http from "node:http";
 import {
@@ -9,13 +11,26 @@ import {
 } from "node:fs";
 import { spawn } from "node:child_process";
 import { randomUUID, createHash } from "node:crypto";
-import { read, render, root } from "./render.js";
+import { read, render, renderBooking, renderLegal, root } from "./render.js";
 
+const bot = createBot();
+let sending = false;
+async function flush() {
+  if (sending) return;
+  sending = true;
+  try {
+    await deliver(bot);
+  } catch {
+    console.warn("Не удалось отправить уведомление. Повтор через минуту.");
+  } finally {
+    sending = false;
+  }
+}
 const port = Number(process.env.PORT || 5186);
 const url = "http://127.0.0.1:" + port;
 const open = () => {
   if (process.argv.includes("--open") && process.platform === "darwin")
-    spawn("open", [url + "/admin"]);
+    spawn("open", [url + "/schedule"]);
 };
 const mime = {
   html: "text/html; charset=utf-8",
@@ -26,6 +41,8 @@ const mime = {
   jpeg: "image/jpeg",
   webp: "image/webp",
   png: "image/png",
+  svg: "image/svg+xml",
+  ico: "image/x-icon",
 };
 const backupDir = root + ".backups/";
 const version = () =>
@@ -33,8 +50,10 @@ const version = () =>
     .update(readFileSync(root + "content.json"))
     .digest("hex");
 const photos = () =>
-  readdirSync(root + "public").filter((n) =>
-    /^[\w-]+\.(jpg|jpeg|png|webp)$/i.test(n),
+  readdirSync(root + "public").filter(
+    (n) =>
+      !["og-image.png", "apple-touch-icon.png", "favicon.png"].includes(n) &&
+      /^[\w-]+\.(jpg|jpeg|png|webp)$/i.test(n),
   );
 function snapshot() {
   return {
@@ -86,6 +105,8 @@ const server = http.createServer(async (req, res) => {
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "SAMEORIGIN",
+      "Referrer-Policy": "no-referrer",
+      "X-Robots-Tag": "noindex, nofollow",
     });
     res.end(body);
   };
@@ -96,9 +117,26 @@ const server = http.createServer(async (req, res) => {
   const path = req.url.split("?")[0];
   try {
     if (req.method === "GET") {
+      if (["/book", "/schedule"].includes(path))
+        return send(
+          renderBooking(read(), "http://" + host, path.slice(1)),
+          mime.html,
+        );
+      if (/^\/booking\/(app.js|style.css)$/.test(path))
+        return send(
+          readFileSync(root + path.slice(1)),
+          mime[path.split(".").pop()],
+        );
+      if (path === "/favicon.svg" || path === "/favicon.ico")
+        return send(
+          readFileSync(root + "public" + path),
+          mime[path.split(".").pop()],
+        );
       if (Object.hasOwn(assets, path))
         return send(assets[path](), mime[path.split(".").pop()]);
-      if (path === "/") return send(render(read()), mime.html);
+      if (path === "/" || path === "/index.html")
+        return send(render(read(), true, "http://" + host), mime.html);
+      if (path === "/legal.html") return send(renderLegal(read()), mime.html);
       if (path === "/api/state") return json(snapshot());
       if (path === "/api/health") return json({ app: "buro-local", root });
       if (/^\/api\/history\/\d+\.json$/.test(path))
@@ -135,12 +173,22 @@ const server = http.createServer(async (req, res) => {
         chunks.push(chunk);
       }
       const bytes = Buffer.concat(chunks);
+      if (path === "/api/telegram")
+        return json(await bot.setup(JSON.parse(bytes)));
+      if (path === "/api/calendar") {
+        const input = JSON.parse(bytes);
+        const result = calendar(input, read(), bot);
+        json(result);
+        if (input.action === "book") void flush();
+        return;
+      }
       if (path === "/api/photo") return json({ name: upload(bytes) });
       const { data, version: expected } = JSON.parse(bytes);
       checkShape(data, read());
       const html = render(data);
       if (path === "/api/preview") return send(html, mime.html);
       if (path === "/api/save") {
+        validateServices(data.services);
         if (expected !== version())
           return send(
             "Сайт уже изменён в другой вкладке. Обновите страницу и повторите правки.",
@@ -169,7 +217,7 @@ server.on("error", async (error) => {
       .then((r) => r.json())
       .catch(() => null);
     if (info?.app === "buro-local" && info.root === root) {
-      console.log("Бюро уже запущено", url + "/admin");
+      console.log("Сайт уже запущен", url + "/schedule");
       open();
       return;
     }
@@ -180,6 +228,8 @@ server.on("error", async (error) => {
   throw error;
 });
 server.listen(port, "127.0.0.1", () => {
+  setInterval(flush, 60000).unref();
+  void flush();
   console.log(
     "Сайт    " +
       url +

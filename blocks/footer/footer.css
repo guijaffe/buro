@@ -8,6 +8,7 @@
 }
 
 .footer__brand {
-  font: italic 24px var(--font-display);
-  letter-spacing: -0.06em;
+  font: 600 clamp(17px, 2vw, 38px)/1 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
 }

@@ -23,13 +23,11 @@ export function setupPreview(frame, { tab, indices, back }) {
     if (item) item.open = true;
   }
   if (tab === "cards") {
-    doc
-      .querySelector("[data-album]")
-      ?.dispatchEvent(
-        new CustomEvent("album:show", {
-          detail: { index: indices.cards, flipped: back },
-        }),
-      );
+    doc.querySelector("[data-album]")?.dispatchEvent(
+      new CustomEvent("album:show", {
+        detail: { index: indices.cards, flipped: back },
+      }),
+    );
   }
   const id = {
     cards: "card",
@@ -37,7 +35,11 @@ export function setupPreview(frame, { tab, indices, back }) {
     opening: "opening",
     about: "about",
   }[tab];
-  const box = doc.getElementById(id)?.getBoundingClientRect();
+  const box = (
+    tab === "services"
+      ? doc.querySelectorAll("[data-service]")[indices.services]
+      : doc.getElementById(id)
+  )?.getBoundingClientRect();
   const top = box
     ? view.scrollY + box.top - Math.max(0, (view.innerHeight - box.height) / 2)
     : 0;

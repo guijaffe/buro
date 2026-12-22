@@ -1,11 +1,11 @@
 .section__title {
   margin: 0 0 0 -0.046em;
-  color: var(--accent);
+  color: var(--surface-dark);
   font-family: var(--font-display);
-  font-weight: normal;
+  font-weight: 600;
   font-size: 5.2vw;
-  line-height: 1.06;
-  letter-spacing: -0.049em;
+  line-height: 0.96;
+  letter-spacing: -0.07em;
 }
 
 .section__title--light {
@@ -17,7 +17,7 @@
   overflow-wrap: anywhere;
   font-size: clamp(17px, 1.52vw, 25px);
   line-height: 1.45;
-  letter-spacing: -0.027em;
+  letter-spacing: -0.02em;
 }
 
 .section {
@@ -39,5 +39,14 @@
   .section__title {
     font-size: 10vw;
     margin-bottom: 24px;
+  }
+}
+.section__title em {
+  font-style: normal;
+  display: block;
+}
+@media (max-width: 800px) {
+  .section__title em {
+    display: inline;
   }
 }

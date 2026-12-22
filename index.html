@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    {{> social}}
     <title>{{home.pageTitle}}</title>
     <style>
       :root {
@@ -13,12 +15,17 @@
       }
     </style>
     <link rel="stylesheet" href="style.css" />
+    <script defer src="header.js"></script>
     <script defer src="album.js"></script>
+    <script defer src="trim.js"></script>
+    <script defer src="services.js"></script>
+    <script defer src="about.js"></script>
   </head>
   <body class="page" id="top">
     {{> header}}
     <main>
       {{> hero}}
+      <div class="page__trim" aria-hidden="true"></div>
       {{> services}}
       {{> about}}
       {{> contacts}}

@@ -1,8 +1,19 @@
 <section class="section about" id="about">
-  <img class="about__photo" src="{{about.image}}" alt="{{about.alt}}" />
-  <div>
-    <h2 class="section__title section__title--light">{{about.title}} <em>{{about.accent}}</em></h2>
-    <p class="section__text">{{about.text}}</p>
-    <p class="section__text">{{about.before}} <a class="about__link" href="#card">{{about.link}}</a>{{about.after}}</p>
+  <div class="about__art">
+    {{#if about.image}}<img class="about__photo" src="{{about.image}}" alt="{{about.alt}}" />{{/if}}
+    {{#if showStudio}}
+    <div class="studio" role="img" aria-label="Три кресла перед зеркалами в парикмахерской">
+      <div class="studio__floor"></div>
+      {{> station}}
+      {{> station}}
+      {{> station}}
+      <i class="studio__light"></i><i class="studio__light"></i>
+    </div>
+    {{/if}}
+  </div>
+  <div class="about__copy">
+    <h2 class="about__title">{{about.title}} {{about.accent}}</h2>
+    <p class="about__text">{{about.text}}</p>
+    <p class="about__text">{{about.before}} <a class="about__link" href="#card">{{about.link}}</a>{{about.after}}</p>
   </div>
 </section>

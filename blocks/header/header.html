@@ -1,34 +1,68 @@
 <header class="header">
   <a href="#top" class="header__brand" aria-label="{{brand}}">
-    <svg class="header__icon" viewBox="0 0 90 55" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="4">
-        <ellipse
-          transform="rotate(-16 16 15)"
-          cx="16"
-          cy="15"
-          rx="12"
-          ry="8.5"
-        />
-        <ellipse
-          transform="rotate(16 16 40)"
-          cx="16"
-          cy="40"
-          rx="12"
-          ry="8.5"
-        />
-      </g>
+    <svg
+      class="header__icon"
+      viewBox="0 0 76 34"
+      fill="currentColor"
+      aria-hidden="true"
+    >
       <path
-        fill="currentColor"
-        d="M24 15Q32 17 42 23L87 41Q79 43 63 38L24 21ZM24 40Q32 38 42 32L87 14Q79 12 63 17L24 34Z"
+        d="M0 32V9Q0 1 8 1H68Q76 1 76 9V32H71V12H68V32H64V12H61V32H57V12H54V32H50V12H47V32H43V12H40V32H36V12H33V32H29V12H26V32H22V12H19V32H15V12H12V32H8V12H5V32Z"
       />
-      <circle cx="42" cy="27.5" r="5" fill="currentColor" />
-      <circle cx="42" cy="27.5" r="1.7" fill="var(--paper)" />
     </svg>
     <span class="header__category">{{home.category}}</span>
   </a>
-  <nav class="header__nav" aria-label="Основная навигация">
+  <nav id="navigation" class="header__nav" aria-label="Основная навигация">
     <a href="#services">{{prices.title}} {{prices.accent}}</a>
+    <button data-browse aria-haspopup="dialog" aria-controls="haircuts">
+      Стрижки
+    </button>
     <a href="#about">{{about.title}} {{about.accent}}</a>
   </nav>
-  <a class="header__city" href="#opening">{{home.city}}</a>
+  <details class="header__cities">
+    <summary class="header__city">
+      <svg
+        aria-hidden="true"
+        width="17"
+        height="21"
+        viewBox="0 0 18 22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+      >
+        <path
+          d="M9 21C7 18 1.5 13 1.5 8.5a7.5 7.5 0 1115 0C16.5 13 11 18 9 21Z"
+        />
+        <circle cx="9" cy="8.5" r="2.6" /></svg
+      >{{home.city}}
+      <svg
+        class="header__chevron"
+        aria-hidden="true"
+        width="14"
+        height="9"
+        viewBox="0 0 14 9"
+        fill="none"
+      >
+        <path
+          d="M1 1.5 7 7.5 13 1.5"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+      </svg>
+    </summary>
+    <div class="header__places">
+      <a class="header__place" href="#opening"
+        ><span>{{home.city}}</span><small>Контакты ↗</small></a
+      >
+      {{#if nextCity}}
+      <div class="header__place">
+        <span>{{nextCity}}</span><small>В планах</small>
+      </div>
+      {{/if}}
+      <p class="header__soon">Скоро в твоём городе</p>
+    </div>
+  </details>
+  <button class="header__menu" aria-controls="navigation" aria-expanded="false">
+    Меню
+  </button>
 </header>

@@ -1,5 +1,5 @@
 <section class="section section--lined services" id="services">
-  <div>
+  <div class="services__intro">
     <h2 class="section__title">{{prices.title}} <em>{{prices.accent}}</em></h2>
     <p class="section__text">{{prices.note}}</p>
   </div>
@@ -8,8 +8,12 @@
     <details class="services__item" data-service>
       <summary class="services__summary">
         {{name}} <span class="services__price">{{price}}</span>
+        <span class="services__toggle" aria-hidden="true"></span>
       </summary>
-      <p class="section__text services__description">{{description}}</p>
+      <div class="services__body">
+        <p class="section__text services__description">{{description}} · {{duration}} мин</p>
+        {{#if url}}<a class="services__book" href="{{url}}">Выбрать время {{> arrow}}</a>{{/if}}
+      </div>
     </details>
     {{/each}}
   </div>

@@ -3,26 +3,323 @@
   color: var(--paper);
   align-items: center;
   gap: 7vw;
+  padding-block: clamp(54px, 6vw, 120px);
 }
-
 .about__photo {
+  display: block;
   width: 100%;
-  filter: grayscale(1) sepia(0.3);
-  aspect-ratio: 1.25;
+  aspect-ratio: 1.55;
   object-fit: cover;
 }
-
+.about__title {
+  margin: 0 0 0.58em;
+  font: 400 clamp(36px, 3.8vw, 72px)/1.08 var(--font-body);
+  letter-spacing: -0.052em;
+}
+.about__text {
+  max-width: 42ch;
+  font: 400 clamp(16px, 1.26vw, 22px)/1.57 var(--font-body);
+  letter-spacing: -0.008em;
+  margin: 0;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.about__text + .about__text {
+  margin-top: 1em;
+}
 .about__link {
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
 }
-
 .about__link:hover {
   color: white;
 }
-
 @media (max-width: 800px) {
-  .about__photo {
-    margin-bottom: 28px;
+  .about {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 32px;
+    padding-block: 42px;
+  }
+  .about__text {
+    max-width: 52ch;
+  }
+}
+
+/* Интерьер из трёх одинаковых рабочих мест. Размеры зависят от ширины панно. */
+.studio {
+  --wood: #804024;
+  --shade: #3c291f;
+  --glass: #91a69c;
+  --tile: #d6994c;
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  aspect-ratio: 1.63;
+  background: linear-gradient(
+    to bottom,
+    #edcb85 0 57%,
+    #8d4b2a 57% 59%,
+    #ae6437 59% 77%,
+    var(--shade) 77% 79%,
+    #eac58b 79%
+  );
+}
+.studio__floor {
+  position: absolute;
+  inset: 79% -40% -50%;
+  transform-origin: top;
+  transform: perspective(65cqw) rotateX(63deg);
+  background: repeating-conic-gradient(#c17a3e 0 25%, #efcd90 0 50%) 50% 0 /
+    18cqw 18cqw;
+}
+.studio__station {
+  position: relative;
+  width: 25%;
+  height: 100%;
+}
+.studio__mirror {
+  position: absolute;
+  inset: 12% 2% 42%;
+  border: 1.1cqw solid var(--wood);
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 37%,
+      #fff5cf70 37% 40%,
+      transparent 40% 43%,
+      #fff5cf70 43% 54%,
+      transparent 54%
+    ),
+    var(--glass);
+  box-shadow:
+    inset 0 0 0 0.45cqw var(--shade),
+    0.5cqw 0.4cqw #b57239;
+}
+.studio__shelf {
+  position: absolute;
+  inset: 56% -8% 36%;
+  background: var(--wood);
+  border-top: 1cqw solid var(--shade);
+  box-shadow: 0 0.6cqw #723820;
+}
+.studio__shelf:before,
+.studio__shelf:after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1cqw);
+  left: 6%;
+  width: 1.65cqw;
+  height: 3.1cqw;
+  background: var(--surface-dark);
+  border-radius: 0.5cqw 0.5cqw 0 0;
+  box-shadow: 0 -1.2cqw 0 -0.4cqw var(--shade);
+}
+.studio__shelf:after {
+  left: 85%;
+  height: 1.7cqw;
+  width: 2.8cqw;
+  background: var(--paper);
+  box-shadow: 0 -0.55cqw var(--wood);
+}
+.studio__light {
+  position: absolute;
+  top: 0;
+  left: 35.5%;
+  width: 0.36cqw;
+  height: 22%;
+  background: var(--shade);
+}
+.studio__light:last-child {
+  left: 64.5%;
+}
+.studio__light:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 70%);
+  width: 5.7cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff7d9;
+  box-shadow: 0 -2.55cqw 0 -1.85cqw var(--shade);
+}
+.chair {
+  position: absolute;
+  inset: 43% 4% 9%;
+  --leather: #dc592a;
+  --edge: #96381c;
+  --metal: #ede1be;
+}
+.studio__station:nth-child(3) .chair {
+  --leather: #496044;
+  --edge: #29382a;
+}
+.chair i,
+.chair i:before,
+.chair i:after {
+  position: absolute;
+  display: block;
+  content: "";
+}
+.chair__base {
+  bottom: 0;
+  left: 9%;
+  width: 82%;
+  height: 12%;
+  border-radius: 50%;
+  background: var(--metal);
+  box-shadow:
+    0 0.85cqw var(--shade),
+    1.2cqw 1.5cqw #693a2570;
+}
+.chair__base:before {
+  bottom: 45%;
+  left: 40%;
+  width: 20%;
+  height: 280%;
+  background: linear-gradient(
+    90deg,
+    #897d63 0 22%,
+    var(--metal) 22% 67%,
+    #b5a381 67%
+  );
+  border-bottom: 1cqw solid var(--shade);
+}
+.chair__back {
+  inset: 10% 12% 43%;
+  background: var(--leather);
+  border-radius: 2.1cqw 2.1cqw 1cqw 1cqw;
+  box-shadow:
+    inset 0 0.7cqw #ffffff20,
+    inset 0 -1cqw var(--edge),
+    0 0 0 0.45cqw var(--shade);
+}
+.chair__back:before {
+  bottom: 100%;
+  left: 28%;
+  width: 44%;
+  height: 22%;
+  border-radius: 0.8cqw;
+  background: var(--leather);
+  box-shadow:
+    inset 0 -0.6cqw var(--edge),
+    0 0 0 0.4cqw var(--shade);
+}
+.chair__back:after {
+  inset: 15% 11% 22%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 15%,
+    #35110430 15% 17%
+  );
+}
+.chair__seat {
+  inset: 53% 7% 29%;
+  background: var(--leather);
+  border-radius: 1.1cqw;
+  box-shadow:
+    inset 0 -1.35cqw var(--edge),
+    0 0 0 0.45cqw var(--shade),
+    0 1.1cqw var(--metal),
+    0 1.6cqw var(--shade);
+}
+.chair__seat:before,
+.chair__seat:after {
+  bottom: 15%;
+  width: 10%;
+  height: 175%;
+  background: var(--metal);
+  border-top: 1.7cqw solid var(--shade);
+  border-radius: 1cqw;
+  left: -9%;
+  box-shadow: 0 0 0 0.4cqw var(--shade);
+}
+.chair__seat:after {
+  left: 99%;
+}
+.chair__foot {
+  inset: 76% 32% 4%;
+  border: solid var(--shade);
+  border-width: 0 0.65cqw;
+}
+.chair__foot:before {
+  bottom: -0.3cqw;
+  left: -27%;
+  width: 154%;
+  height: 1.5cqw;
+  background: var(--shade);
+  border-radius: 0.4cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio {
+    --delay: 0ms;
+    --ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+  }
+  .studio__station:nth-child(3) {
+    --delay: 90ms;
+  }
+  .studio__station:nth-child(4) {
+    --delay: 180ms;
+  }
+  .studio__mirror {
+    clip-path: inset(-6%);
+    transition: clip-path 520ms var(--ease) var(--delay);
+  }
+  .studio__shelf {
+    transition: transform 360ms var(--ease) var(--delay);
+  }
+  .studio .chair {
+    transition:
+      transform 540ms cubic-bezier(0.22, 1.25, 0.4, 1),
+      opacity 260ms ease-out;
+    transition-delay: calc(300ms + var(--delay));
+  }
+  .studio__light:last-child {
+    --delay: 130ms;
+  }
+  .studio__light::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 56%);
+    width: 18cqw;
+    aspect-ratio: 1;
+    background: radial-gradient(#fff4ae99, transparent 70%);
+    transition: opacity 480ms ease calc(760ms + var(--delay));
+  }
+  .studio__light::after {
+    transition: background-color 320ms ease calc(720ms + var(--delay));
+  }
+  .studio--waiting .studio__mirror {
+    clip-path: inset(100% -6% 0);
+  }
+  .studio--waiting .studio__shelf {
+    transform: scaleX(0);
+  }
+  .studio--waiting .chair {
+    opacity: 0;
+    transform: translateY(28%);
+  }
+  .studio--waiting .studio__light::before {
+    opacity: 0;
+  }
+  .studio--waiting .studio__light::after {
+    background-color: #cab584;
+  }
+  .studio--waiting :is(.studio__mirror, .studio__shelf, .chair),
+  .studio--waiting .studio__light::before,
+  .studio--waiting .studio__light::after {
+    transition: none;
   }
 }
